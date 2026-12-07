@@ -1157,6 +1157,52 @@ const PROJECTS = [
    dq:"This is IBM's public HR Analytics sample dataset, which is fictional. Gender makes little difference (male 17.0%, female 14.8%, not significant). Leavers earn a median 3,202 a month vs 5,204 for those who stay, but pay overlaps with job level, so the two can't be separated in a simple comparison.",
    charts:["assets/projects/hr-analytics-count-vs-rate.png","assets/projects/hr-analytics-age.png","assets/projects/hr-analytics-drivers.png"],
    shots:["assets/projects/hr-analytics-dashboard.jpg"], repo:"https://github.com/Salil360-cyber/HR-Analytics-Dashboard-Tableau", live:""},
+  {id:"cashlessclear", main:false, d:"health", feat:true, name:"CashlessClear", sub:"Hospital cashless claims and discharge delays vs IRDAI timelines",
+   text:"Why insured patients wait hours to leave hospital after the doctor discharges them, measured against IRDAI's 1-hour pre-authorisation and 3-hour final approval timelines, with fixes the hospital can make itself.",
+   scope:"12,000 cashless admissions · Jan–Jun 2026 · 4,149 pre-authorisation queries · 1 fictional hospital and its insurers",
+   dataNote:"Synthetic dataset (seeded, reproducible). The hospital and insurers are fictional; the timelines are IRDAI's real 2024 Master Circular rules.",
+   tools:["Excel","SQL","PostgreSQL","Power BI"], status:"Excel, SQL and BA documents done · Power BI dashboard in progress",
+   problem:"Patients in India often wait hours after the discharge order because the hospital and insurer must finish the cashless claim first. The hospital wants to know where the time goes and what it can fix without waiting for insurers.",
+   approach:["Cleaned the raw claims data and logged every fix","Measured pre-authorisation and final approval times against IRDAI's 1-hour and 3-hour timelines","Split the discharge wait into hospital file preparation and insurer approval, and studied query reasons, discharge-order time and payer type in SQL","Wrote the business case: AS-IS / TO-BE flow, 5 Whys, BRD, user stories and an impact estimate"],
+   lenses:[
+     ["Timelines","50.5% of pre-authorisations decided within 1 hour; 66.8% of final approvals within 3 hours."],
+     ["Discharge wait","7.6 hours from discharge order to exit; hospital file preparation took 2.85 hours (37.6%), insurer approval 3.01 hours."],
+     ["Queries","Missing investigation reports were the top pre-authorisation query (1,602 of 4,149); a discharge query nearly doubles the wait (6.4 h → 12.0 h)."],
+     ["Extra nights","2,508 patients stayed an extra night; 54.6% when the order came after 15:00 vs 4.7% before noon."],
+     ["Payers","PSU insurers through a TPA met the 3-hour timeline 48.2% of the time; standalone health insurers 80.6%."],
+     ["Patient cost","Retail-policy patients in single rooms lost 24.1% of the bill to room-rent capping (others 5.5%)."]
+   ],
+   findings:[
+     "<b>Almost half the discharge wait is the hospital's own work.</b> File preparation took 2.85 of 7.6 hours, nearly as long as the insurer's approval.",
+     "<b>Late discharge orders cost beds.</b> After 15:00, 54.6% of patients stay another night; before noon only 4.7% do.",
+     "<b>Who pays matters.</b> PSU insurers working through a TPA meet the 3-hour timeline less than half the time."
+   ],
+   rec:"Plan discharges the evening before, block incomplete discharge files with a checklist, auto-attach reports to pre-authorisations, and track the 1-hour and 3-hour timelines daily. Estimated: about 604 bed-nights freed and about ₹1.5 crore of extra billing capacity in 6 months.",
+   dq:"Synthetic data with planted quality issues for the cleaning step. The impact figures are estimates from stated assumptions in the repo.",
+   charts:["assets/projects/cashlessclear-overview.png","assets/projects/cashlessclear-rootcause.png"],
+   shots:[], repo:"https://github.com/Salil360-cyber/CashlessClear-Healthcare-BA-Case-Study", live:""},
+  {id:"hospital-er", main:false, d:"health", name:"Hospital Emergency Room Dashboard", sub:"ER patient volume, wait time and satisfaction in Excel",
+   text:"An interactive Excel dashboard built with Power Query, Power Pivot and DAX that tracks emergency-room patient volume, wait time, satisfaction, admissions, department referrals and patients seen within the target time.",
+   scope:"Emergency-room patient records · monthly view with slicers · November 2024 shown",
+   dataNote:"Course dataset of emergency-room visits: date, age, gender, wait time, satisfaction score, admission status and department referral.",
+   tools:["Excel","Power Query","Power Pivot","DAX"], status:"Guided course project · Excel dashboard built",
+   problem:"Hospital administrators need one view of how busy the ER is, how long patients wait and how satisfied they are, instead of reading separate reports.",
+   approach:["Loaded and shaped the data with Power Query","Built a data model in Power Pivot with DAX measures","Added KPI cards, pivot charts and slicers for month and year","Checked the November 2024 view against the raw data"],
+   lenses:[
+     ["Volume","464 patients in November 2024."],
+     ["Wait time","35.19 minutes on average."],
+     ["Timeliness","61% were not seen within the target time; 39% were."],
+     ["Satisfaction","5.09 out of 10."],
+     ["Admissions","233 not admitted and 231 admitted, an even split."]
+   ],
+   findings:[
+     "<b>Most patients wait too long.</b> 61% were not seen within the target time in November 2024.",
+     "<b>Satisfaction is middling</b> at 5.09 out of 10, which matches the long waits."
+   ],
+   rec:"Track the share of patients seen within target every day, and staff to the busiest hours first.",
+   dq:"Built as a guided course project. Figures are for the November 2024 dashboard view.",
+   charts:[],
+   shots:["assets/projects/hospital-er-dashboard.png"], repo:"https://github.com/Salil360-cyber/Hospital-Emergency-Room-Dashboard-Excel", live:""},
   {id:"adidas", main:true, d:"retail", name:"Adidas US Sales Dashboard", sub:"Sales, profit and channel performance in Power BI",
    text:"A one-page Power BI dashboard of Adidas US sales: KPI cards, monthly trend, state map, and sales by region, product and retailer, with year, sales-method and month slicers.",
    scope:"Adidas US sales dataset · 2020–2021 · $899.90M total sales · 18M units",
@@ -1230,6 +1276,10 @@ const track = (function(){
                 role:"Data Analyst · Risk & AML Analytics · AI Generalist",
                 pitch:"I analyse credit, AML and operations data to catch risk early: settlement failures, AML alerts, NPAs and reconciliation breaks.",
                 desc:"AML transaction monitoring and alert tuning, KYC review, credit risk and NPAs, trade operations risk, custody reconciliation and AP invoice / GST reconciliation."},
+    health:    {name:"Healthcare", short:"Healthcare", color:"var(--health)", glow:"rgba(94,219,160,.10)",
+                role:"Data Analyst · Healthcare Analytics · AI Generalist",
+                pitch:"I analyse hospital and insurance data to find where patients wait and what a hospital can fix first.",
+                desc:"Hospital cashless claims against IRDAI timelines, discharge delays and emergency-room performance."},
     aviation:  {name:"Aviation", short:"Aviation", color:"var(--aviation)", glow:"rgba(122,168,255,.11)",
                 role:"Data Analyst · Aviation Analytics · AI Generalist",
                 pitch:"I analyse airline passenger data to find what drives satisfaction and what the airline should fix first.",
@@ -1251,7 +1301,7 @@ const track = (function(){
                 pitch:"I turn sales data into dashboards that show where revenue and profit come from.",
                 desc:"Sales, profit, region, product and retailer dashboards."}
   };
-  const DEFAULT_ORDER = ["risk","aviation","mr","hr","logistics","retail"];
+  const DEFAULT_ORDER = ["risk","health","aviation","mr","hr","logistics","retail"];
   // one portfolio, six views: "all" is the default general Data Analyst view
   const MODES = {
     all:      {label:"Data Analyst (general)", short:"Data Analytics", color:"var(--accent)",
@@ -1265,6 +1315,10 @@ const track = (function(){
                aboutRole:"Data Analyst · Risk & AML · AI Generalist",
                about:"My main focus is <b>risk, AML, credit risk and operations analytics</b> in banking and financial services. I have also built projects in market research, aviation and logistics. I use AI tools every day to clean data faster, draft queries and turn analysis into clear reports.",
                contact:"Hiring for a Data Analyst, Risk, AML or credit analytics role? I would like to hear from you."},
+    health:   {label:"Healthcare", intro:"a data analyst focused on healthcare analytics",
+               aboutRole:"Data Analyst · Healthcare Analytics · AI Generalist",
+               about:"My main focus is <b>healthcare analytics</b>: hospital claims, discharge delays and emergency-room performance. I have a B.Sc. in Microbiology, so I understand lab testing and clinical terms. I have also built projects in banking and risk, aviation and market research. I use AI tools every day to work faster, and I check every number against the source data.",
+               contact:"Hiring for a healthcare data analyst or research role? I would like to hear from you."},
     aviation: {label:"Aviation", intro:"a data analyst focused on airline and aviation analytics",
                aboutRole:"Data Analyst · Aviation Analytics · AI Generalist",
                about:"My main focus is <b>aviation analytics</b>: passenger satisfaction, service drivers and what to fix first. I have also built projects in banking and risk, market research and logistics. I use AI tools every day to clean data faster, draft queries and turn analysis into clear reports.",
