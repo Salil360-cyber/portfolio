@@ -667,6 +667,7 @@ dialog.cs::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(4px)}
         <div class="row" data-proj="chargingbharat"><span class="ic"><i data-i="layers"></i></span><div><b>Charging Bharat</b><span>K-means segmentation of survey respondents</span></div><em>Python · scikit-learn</em></div>
         <div class="row" data-proj="recondesk"><span class="ic"><i data-i="search"></i></span><div><b>ReconDesk</b><span>Optional Gemini explanations for every break</span></div><em>Python · Gemini</em></div>
         <div class="row" data-proj="sentineliq"><span class="ic"><i data-i="chart"></i></span><div><b>SentinelIQ</b><span>Back-tested trend forecast of risk issues</span></div><em>Python · NumPy</em></div>
+        <div class="row" data-proj="ccchurn"><span class="ic"><i data-i="chart"></i></span><div><b>Credit Card Churn Analysis</b><span>Points-based churn risk score tested on a 30% test group (AUC 0.90)</span></div><em>Python · Excel · SQL</em></div>
       </div>
     </div>
   </div>
@@ -1665,17 +1666,18 @@ const track = (function(){
   function setFilter(f){ filter = f; renderFilters(); renderGrid(); }
 
   const CAPS = [
-    ["Data cleaning & validation","Profiling, cleaning and cross-checking data before it reaches a report.",["invoicedesk","signalovernoise","sentineliq","creditpulse","dockcheck","missinglinks","chargingbharat","cabinpressure","duediligence","kycrisk"]],
-    ["SQL querying & data modelling","Schemas, joins, CTEs and window functions in PostgreSQL.",["dockcheck","invoicedesk","signalovernoise","creditpulse","sentineliq","missinglinks","cabinpressure"]],
-    ["Reconciliation & controls","Matching two sources, classifying breaks and building a sign-off control.",["recondesk","invoicedesk","duediligence"]],
+    ["Data cleaning & validation","Profiling, cleaning and cross-checking data before it reaches a report.",["invoicedesk","signalovernoise","sentineliq","creditpulse","dockcheck","missinglinks","chargingbharat","cabinpressure","duediligence","kycrisk","ccchurn","quickopen","swiftsanction","reportdesk","uscap"]],
+    ["SQL querying & data modelling","Schemas, joins, CTEs and window functions in PostgreSQL.",["dockcheck","invoicedesk","signalovernoise","creditpulse","sentineliq","missinglinks","cabinpressure","ccchurn","cctxn","reportdesk","quickopen","swiftsanction"]],
+    ["Reconciliation & controls","Matching two sources, classifying breaks and building a sign-off control.",["recondesk","invoicedesk","duediligence","reportdesk"]],
     ["Dashboards & KPI reporting","KPI design and one-page dashboards in Power BI and Tableau.",["adidas","hr-analytics"]],
     ["Survey research","Questionnaire design, QC checks, banner tables and top-2-box scoring.",["chargingbharat","cabinpressure"]],
     ["Statistical analysis","Chi-square and z-tests, correlation, and checking whether a gap is real or noise.",["chargingbharat","cabinpressure","creditpulse","missinglinks"]],
-    ["Predictive modelling & ML","Logistic regression, K-means segmentation, scorecard AUC and back-tested forecasts.",["signalovernoise","cabinpressure","chargingbharat","creditpulse","sentineliq"]],
-    ["Python automation","Rule engines and pipelines that score data and export reports in one run.",["recondesk","signalovernoise","sentineliq","creditpulse","missinglinks"]],
-    ["Risk & controls analysis","Credit risk, NPA/SMA, AML rules, settlement failures and control gaps.",["signalovernoise","sentineliq","creditpulse","recondesk","invoicedesk","duediligence","kycrisk"]],
-    ["Root-cause & audit","Tracing a wrong number back to the rule, tolerance or promise that caused it.",["dockcheck","recondesk","invoicedesk","signalovernoise","missinglinks","creditpulse"]],
-    ["Reporting & storytelling","Findings turned into recommendations managers can act on.",["cabinpressure","chargingbharat","signalovernoise","sentineliq","hr-analytics"]]
+    ["Predictive modelling & ML","Logistic regression, K-means segmentation, scorecard AUC and back-tested forecasts.",["signalovernoise","cabinpressure","chargingbharat","creditpulse","sentineliq","ccchurn"]],
+    ["Python automation","Rule engines and pipelines that score data and export reports in one run.",["recondesk","signalovernoise","sentineliq","creditpulse","missinglinks","ccchurn","uscap"]],
+    ["Risk & controls analysis","Credit risk, NPA/SMA, AML rules, settlement failures and control gaps.",["signalovernoise","sentineliq","creditpulse","recondesk","invoicedesk","duediligence","kycrisk","ccchurn","cctxn","reportdesk","swiftsanction","pmo"]],
+    ["Root-cause & audit","Tracing a wrong number back to the rule, tolerance or promise that caused it.",["dockcheck","recondesk","invoicedesk","signalovernoise","missinglinks","creditpulse","quickopen","swiftsanction","reportdesk","pmo"]],
+    ["Reporting & storytelling","Findings turned into recommendations managers can act on.",["cabinpressure","chargingbharat","signalovernoise","sentineliq","hr-analytics","quickopen","reportdesk","ccchurn","uscap"]],
+    ["Business analysis & requirements","AS-IS / TO-BE flows, 5 Whys, BRD, user stories and a requirement-backed fix.",["quickopen","swiftsanction","pmo"]]
   ];
   function renderCaps(){
     const el = $("#caps"); if(!el) return;
@@ -1705,6 +1707,7 @@ const track = (function(){
     const ids = new Set(shown().map(p => p.id));
     document.querySelectorAll("[data-proj]").forEach(el => { el.hidden = !ids.has(el.dataset.proj); });
     document.querySelectorAll("[data-scope]").forEach(el => { const sc = el.dataset.scope; el.hidden = !(mode === "all" || sc === "all" || sc.split(" ").includes(mode)); });
+    document.querySelectorAll(".aiproj").forEach(a => { const p = a.closest(".panel"); if(p) p.hidden = !a.querySelector("[data-proj]:not([hidden])"); });
     const f = $("#expFoot"); if(f) f.textContent = "Bars show how many of the projects on this page use each tool.";
   }
   function renderAll(){ renderHero(); renderExpertise(); renderDomains(); renderFilters(); renderGrid(); renderCaps(); applyScope(); updateCV(); }
